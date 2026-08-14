@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #0B1220;
+  font-feature-settings: "ss01" on, "cv01" on;
+}
+
+::selection {
+  background: #FF6A2B;
+  color: #FFFFFF;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #2A5CE6;
+  outline-offset: 3px;
+}
+
+/* subtle dot-grid used behind the hero */
+.grid-dots {
+  background-image: radial-gradient(circle, #E9EBF1 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* soft radial glow for hero background */
+.hero-glow {
+  background:
+    radial-gradient(600px 320px at 15% 0%, rgba(42,92,230,0.06), transparent 60%),
+    radial-gradient(500px 300px at 100% 20%, rgba(255,106,43,0.06), transparent 60%);
+}
+
+/* gradient text used sparingly for one accent word */
+.text-gradient {
+  background: linear-gradient(90deg, #2A5CE6, #FF6A2B);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-hover {
+  transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
