@@ -1,7 +1,7 @@
-import { book } from "@/lib/config";
-import LeadForm from "@/components/LeadForm";
-import HeroVisual from "@/components/HeroVisual";
 import CommentCard from "@/components/CommentCard";
+import HeroVisual from "@/components/HeroVisual";
+import LeadForm from "@/components/LeadForm";
+import { book } from "@/lib/config";
 
 export default function Home() {
   return (

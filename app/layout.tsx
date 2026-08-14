@@ -1,7 +1,8 @@
+import { book } from "@/lib/config";
+import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { book } from "@/lib/config";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,6 +24,7 @@ export default function RootLayout({
     <html lang="fr">
       <body className={`${inter.variable} font-sans antialiased bg-bg text-ink`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
