@@ -1,5 +1,6 @@
+import VisitTracker from "@/components/VisitTracker";
 import { book } from "@/lib/config";
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -24,6 +25,7 @@ export default function RootLayout({
     <html lang="fr">
       <body className={`${inter.variable} font-sans antialiased bg-bg text-ink`}>
         {children}
+        <VisitTracker />
         <Analytics />
       </body>
     </html>
