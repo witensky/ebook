@@ -1,7 +1,8 @@
-import { book } from "@/lib/config";
-import LeadForm from "@/components/LeadForm";
-import HeroVisual from "@/components/HeroVisual";
 import CommentCard from "@/components/CommentCard";
+import HeroVisual from "@/components/HeroVisual";
+import LeadForm from "@/components/LeadForm";
+import { book } from "@/lib/config";
+import { Analytics } from "@vercel/analytics/next";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
             Obtenir le guide
           </a>
         </div>
+        <Analytics />
       </header>
 
       {/* HERO */}
