@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-// Consultable à l'adresse : https://ebook-sigma-henna.vercel.app/api/leads?key=qwerty
 export async function GET(req: NextRequest) {
   const secret = req.nextUrl.searchParams.get("key");
 
@@ -11,12 +10,17 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "Non autorisé" }, { status: 401 });
   }
 
-  const leads = await getAllLeads();
-
-  return NextResponse.json({
-    ok: true,
-    count: leads.length,
-    leads: leads.reverse(),
-  });
+  try {
+    const leads = await getAllLeads();
+    return NextResponse.json({
+      ok: true,
+      count: leads.length,
+      leads: leads.reverse(),
+    });
+  } catch (err) {
+    return NextResponse.json(
+      { ok: false, error: err instanceof Error ? err.message : "Erreur inconnue" },
+      { status: 500 }
+    );
+  }
 }
-
