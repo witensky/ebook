@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
-import { parseUserAgent } from "@/lib/ua";
 import { book } from "@/lib/config";
+import { saveLead } from "@/lib/storage";
+import { parseUserAgent } from "@/lib/ua";
+import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
@@ -66,7 +67,11 @@ export async function POST(req: NextRequest) {
 
     // Toujours loggé dans les logs Vercel, même si l'email échoue.
     console.log("Nouvelle candidature:", JSON.stringify(lead));
-
+    try {
+  await saveLead(lead);
+} catch (err) {
+  console.error("Erreur de sauvegarde:", err);
+}
     let emailSent = false;
 
     // Envoi d'un email de notification via Resend, si une clé API est configurée.
