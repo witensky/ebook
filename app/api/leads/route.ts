@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-// Consultable à l'adresse : https://ton-site.vercel.app/api/leads?key=TON_SECRET
+// Consultable à l'adresse : https://ebook-sigma-henna.vercel.app/api/leads?key=qwerty
 export async function GET(req: NextRequest) {
   const secret = req.nextUrl.searchParams.get("key");
 
@@ -19,3 +19,4 @@ export async function GET(req: NextRequest) {
     leads: leads.reverse(),
   });
 }
+
