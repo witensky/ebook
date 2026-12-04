@@ -1,6 +1,6 @@
 import VisitTracker from "@/components/VisitTracker";
 import { book } from "@/lib/config";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
